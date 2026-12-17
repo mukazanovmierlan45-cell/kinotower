@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Rating extends Model
+{
+    use HasFactory;
+
+    const UPDATED_AT = null;
+
+    protected $fillable = ['film_id', 'user_id', 'ball'];
+
+    protected function casts(): array
+    {
+        return [
+            'ball' => 'integer',
+            'created_at' => 'datetime',
+        ];
+    }
+
+    public function film(): BelongsTo
+    {
+        return $this->belongsTo(Film::class)->withTrashed();
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+}
